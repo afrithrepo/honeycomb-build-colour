@@ -70,11 +70,37 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-hc-black: var(--hc-black);
+  --color-hc-ink: var(--hc-ink);
+  --color-hc-grey: var(--hc-grey);
+  --color-hc-yellow: var(--hc-yellow);
+  --color-hc-white: var(--hc-white);
+  --color-mp-blue: var(--mp-blue);
+  --color-mp-blue-deep: var(--mp-blue-deep);
+  --color-mp-yellow: var(--mp-yellow);
+  --color-mp-red: var(--mp-red);
+  --color-mp-cream: var(--mp-cream);
+  --color-mp-charcoal: var(--mp-charcoal);
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
+  --radius: 0.75rem;
+  /* Honey Comb Construction */
+  --hc-black: oklch(0.15 0 0);
+  --hc-ink: oklch(0.2 0.005 90);
+  --hc-grey: oklch(0.3 0.005 90);
+  --hc-yellow: oklch(0.9 0.18 105);
+  --hc-white: oklch(0.98 0.003 90);
+  /* Manavai Paints & Chemicals */
+  --mp-blue: oklch(0.42 0.17 262);
+  --mp-blue-deep: oklch(0.32 0.14 262);
+  --mp-yellow: oklch(0.82 0.16 80);
+  --mp-red: oklch(0.63 0.2 38);
+  --mp-cream: oklch(0.975 0.008 85);
+  --mp-charcoal: oklch(0.24 0.01 260);
+  --background: oklch(0.99 0.003 85);
   --foreground: oklch(0.129 0.042 264.695);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
@@ -149,8 +175,31 @@
     border-color: var(--color-border);
   }
 
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
   }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@utility hex-clip {
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%);
+}
+
+@utility hex-pattern-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 32L0 82V66l28 16 28-16v16L28 98z' fill='none' stroke='%23F5E61B' stroke-opacity='0.07' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+@utility hex-pattern-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 32L0 82V66l28 16 28-16v16L28 98z' fill='none' stroke='%231E3FA0' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@utility animate-rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-rise { animation: none; }
 }

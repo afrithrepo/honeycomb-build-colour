@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Site architecture
+- All business content (names, services, products, contacts, WhatsApp number) lives in src/config/site.ts — components never hardcode it, so the owner's details are edited in one place.
+- Brand colours are separate token families in src/styles.css (hc-* construction, mp-* paints) so each business keeps its own identity.
+- Enquiries insert from the browser into public.enquiries under an anon insert-only RLS policy; nobody can read them via the public API. Validation rules live in src/lib/enquiry-schema.ts (tested in src/test).
